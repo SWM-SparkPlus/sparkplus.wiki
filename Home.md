@@ -2,7 +2,7 @@
 
 스파크 플러스 패키지는 주소체계 데이터베이스와 연동해 위치 정보의 데이터 분석을 위한 데이터프레임을 생성합니다.
 
-## 시작하기
+## Get Started
 
 1. 패키지 설치
 
@@ -21,7 +21,7 @@ coord_df = CoordDataFrame(source_df)
 roadname_df = RoadnameDataFrame(source_df)
 ```
 
-## 사용하기
+## Usage
 
 ### SPDataFrame
 주소체계 데이터베이스에서 필요한 광역시 테이블을 Spark DataFrame으로 불러옵니다.
