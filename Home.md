@@ -16,10 +16,13 @@ $ pip install sparkplus
 
 ## 사용하기
 ```
-from sparkplus import CoordDataframe, RoadnameDataframe
+from sparkplus import CoordDataFrame, RoadnameDataFrame
+
+coord_df = CoordDataFrame(source_df)
+roadname_df = RoadnameDataFrame(source_df)
 ```
 
-### CoordDataframe
+### CoordDataFrame
 위치 좌표를 포함하는 데이터프레임에 pnu, h3, zipcode, emd, roadname, roadname_addr, jibun 등의 컬럼을 추가합니다.
 ```
 df = CoordDataframe(source_df, gdf, table_df, x_colname, y_colname)
@@ -48,9 +51,9 @@ df = CoordDataframe(source_df, gdf, table_df, x_colname, y_colname)
 
 **join_with_table()**
 
-### RoadnameDataframe
+### RoadnameDataFrame
 ```
-df = RoadnameDataframe()
+df = RoadnameDataFrame()
 ```
 
 
