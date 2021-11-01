@@ -23,6 +23,13 @@ roadname_df = RoadnameDataFrame(source_df)
 
 ## 사용하기
 
+### SPDataFrame
+주소체계 데이터베이스에서 필요한 광역시 테이블을 Spark DataFrame으로 불러옵니다.
+```
+table_df = SPDataFrame(ss, tablenames, driver, url, user, password)
+table_df.select('roadname_code', 'sido', 'sigungu', 'eupmyeondong').show()
+```
+
 ### CoordDataFrame
 위치 좌표를 포함하는 데이터프레임에 pnu, h3, zipcode, emd, roadname, roadname_addr, jibun 등의 컬럼을 추가합니다.
 ```
