@@ -34,19 +34,29 @@ from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumaddrDataFrame, 
 ### load_tables
 주소체계 데이터베이스에서 필요한 광역시 테이블을 Spark DataFrame으로 불러옵니다.
 ```
-table_df = load_tables(ss, tablenames, driver=driver, url=url, user=user, password=password)
+table_df = load_tables(ss, table_names, driver=driver, url=url, user=user, password=password)
 table_df.select('roadname_code', 'sido', 'sigungu', 'eupmyeondong').show()
 ```
+**params**
+- ss: Spark Session
+- table_names: 주소체계 데이터베이스로붜 불러올 테이블의 이름(Str, list)
+- driver: MySQL JDBC Driver(Str)
+- url: db url(Str)
+- user: db user-name(Str)
+- password: db password(Str)
+
+## Class
+[Class Extensions 가이드 참고](https://github.com/SWM-SparkPlus/spark-plugin/wiki/Class-Extensions)
 
 ### CoordDataFrame
 위치 좌표를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 pnu코드, h3, 우편번호, 법정동코드, 도로명주소(시도/시군구/읍면동/법정리/도로명/지하여부/건물 본번/건물 부번), 도로명주소(전체), 지번주소(시도/시군구/읍면동/법정리/지번 본번/지번 분번) 등의 컬럼을 추가합니다.
 
 ```
-coord_df = CoordDataFrame(source_df)
+coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
 ```
 
 ### RoadnameDataFrame
-비정형 도로명주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 분석 및 시각화할 수 있는 형태로 전처리한 컬럼을 추가합니다.
+비정형 도로명주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 분석 및 시각화할 수 있는 형태로 전처리한 시도, 시군구, 읍면동, 도로명, 건물 본번 등의 컬럼을 추가합니다.
 
 ``` 
 roadname_df = RoadnameDataFrame(source_df)
