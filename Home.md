@@ -21,6 +21,25 @@ from sparkplus.core import load_tables
 
 table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Driver", url={db_url}, user={db_user}, password={db_password})
 ```
+광역시/도 |테이블 이름  |
+--------|----------|
+서울     |seoul     |
+인천     |incheon   |
+대전     |daejeon   |
+세종     |sejong    |
+광주     |gwangju   |
+대구     |daegu     |
+울산     |ulsan     |
+부산     |busan     |
+제주     |jeju      |
+경기     |gyeonggi  |
+강원     |gangwon   |
+충북     |chungbuk  |
+충남     |chungnam  |
+전북     |jeonbuk   |
+전남     |jeonnam   | 
+경북     |gyeongbuk |
+경남     |gyeongnam |
 
 ### 3. 법정동 Polygon 정보를 담고 있는 Geo DataFrame 생성
 
