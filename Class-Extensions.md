@@ -116,7 +116,7 @@ roadname_df = RoadnameDataFrame(source_df)
 ---
 
 ### to_bupjungdong()
-
+해당 도로명주소에 매칭되는 법정동 코드 컬럼을 추가합니다.
 ```
 res_df = roadname_df.to_bupjungdong(target_column, table_df)
 ```
@@ -126,9 +126,10 @@ res_df = roadname_df.to_bupjungdong(target_column, table_df)
 - table_df: 주소체계 데이터베이스에 불러온 테이블 DataFrame
 
 **returns**
-
+- Spark DataFrame
 
 ### add_sido()
+해당 도로명주소에 매칭되는 시도 컬럼을 추가합니다.
 ```
 res_df = roadname_df.add_sido()
 ```
@@ -143,6 +144,7 @@ res_df = roadname_df.add_sido()
  |경기도 화성시 장안면 석포리              |경기도 |
 
 ### add_sigungu()
+해당 도로명주소에 매칭되는 시군구 컬럼을 추가합니다.
 ```
 res_df = roadname_df.add_sigungu()
 ```
@@ -157,6 +159,7 @@ target                                    |sigungu    |
 |[경기도 안산시 상록구 양달말길 93-7]             |안산시 상록구 |
 
 ### add_eupmyeon()
+해당 도로명주소에 매칭되는 읍면동 컬럼을 추가합니다.
 ```
 res_df = roadname_df.add_eupmyeon()
 ```
@@ -171,6 +174,7 @@ res_df = roadname_df.add_eupmyeon()
 |경상남도 사천시 곤양면 경충로 23-1]         |곤양면   |
 
 ### add_roadname()
+해당 도로명주소에 해당하는 도로명 컬럼을 추가합니다.
 ```
 res_df = roadname_df.add_roadname()
 ```
@@ -185,6 +189,7 @@ res_df = roadname_df.add_roadname()
 |경기도 안산시 상록구 양달말길 93-7          |양달말길   |
 
 ### add_building_primary_number()
+해당 도로명주소에 해당하는 건물 본번 컬럼을 추가합니다.
 ```
 res_df = roadname_df.add_buildling_primary_number()
 ```
@@ -198,23 +203,103 @@ res_df = roadname_df.add_buildling_primary_number()
 |경기도 수원시 장안구 경수대로 1079         |1079                   |
 |경기도 안산시 상록구 양달말길 93-7         |93                     |
 
-### join_with_db()
+               
+## NumAddrDataFrame
 ```
-res_df = roadname_df.join_with_db(table_df)
+numaddr_df = NumAddrDataFrame(source_df)
 ```
-
 **params**
-- table_df: 주소체계 데이터베이스에서 불러온 테이블 Spark DataFrame   
+- source_df: 지번주소 컬럼을 포함하는 Spark DataFrame
 
-**returns**   
+### to_bupjungdong()
+해당 지번주소에 매칭되는 법정동코드 컬럼을 추가합니다.
+
+```
+res_df = numaddr_df.to_bupjungdong(target_column, table_df)
+```
+**params**
+- target_column: 지번주소 컬럼 이름
+- table_df: 주소체계 데이터베이스에 불러온 테이블 DataFrame
+
+**returns**
 - Spark DataFrame
 
-**examples**   
- |target                             |sido  |sigungu    |roadname |building_primary_number|bupjungdong_code|
- |-----------------------------------|------|-----------|---------|-----------------------|----------------|
- |경기도 안산시 단원구 해봉로 137           |경기도 |안산시 단원구 |해봉로      |137                    |4128112400     |
- |경기도 수원시 장안구 경수대로 1079        |경기도  |수원시 장안구 |경수대로    |1079                   |4128111800     |
- |경기도 안산시 상록구 양달말길 93-7        |경기도  |안산시 상록구 |양달말길    |93                     |4128101100     |
-     
-           
+**examples**
+|jibun_address|counts|split|sido|sigungu|eupmyeondong|jibun_primary_number|jibun_secondary_number|bupjungdong_code|
+|-------------|------|-----|----|-------|------------|--------------------|----------------------|----------------|
+| 대구광역시 중구 동인동1가 2-1|   155|[대구광역시, 중구, 동인동1가...|대구광역시|   중구|   동인동1가|                   2|                     1|      2711010100|
+|대구광역시 중구 동인동2가 16-1|   354|[대구광역시, 중구, 동인동2가...|대구광역시|   중구|   동인동2가|                  16|                     1|      2711010200
 
+### add_sido()
+해당 지번주소에 매칭되는 시도 컬럼을 추가합니다.
+```
+res_df = numaddr_df.add_sido()
+```
+**returns**
+- Spark DataFrame
+
+**examples**
+|                  jibun_address|counts|                          split|      sido|
+|-------------------------------|------+-------------------------------|----------|
+|  대구광역시 중구 동인동1가 2-1|   155|[대구광역시, 중구, 동인동1가...|대구광역시|
+|대구광역시 중구 동인동2가...|    27| [대구광역시, 중구, 동인동...|대구광역시|
+| 대구광역시 중구 동인동2가 16-1|   354|[대구광역시, 중구, 동인동2가...|대구광역시|
+
+### add_sigungu()
+해당 지번주소에 매칭되는 시군구 컬럼을 추가합니다.
+```
+res_df = numaddr_df.add_sigungu()
+```
+**returns**
+- Spark DataFrame
+
+**examples**
+|                  jibun_address|counts|                          split|      sido|sigungu|
+|-------------------------------|------|-------------------------------|----------|-------|
+|  대구광역시 중구 동인동1가 2-1|   155|[대구광역시, 중구, 동인동1가...|대구광역시|   중구|
+|대구광역시 중구 동인동2가...|    27| [대구광역시, 중구, 동인동...|대구광역시|   중구|
+| 대구광역시 중구 동인동2가 16-1|   354|[대구광역시, 중구, 동인동2가...|대구광역시|   중구|
+
+### add_eupmyeondong()
+해당 지번주소에 매칭되는 읍면동 컬럼을 추가합니다.
+```
+res_df = numaddr_df.add_eupmyeondong()
+```
+**returns**
+- Spark DataFrame
+
+**examples**
+|                  jibun_address|counts|                          split|      sido|sigungu|eupmyeondong|
+|-------------------------------|------|-------------------------------|----------|-------|------------|
+|  대구광역시 중구 동인동1가 2-1|   155|[대구광역시, 중구, 동인동1가...|대구광역시|   중구|   동인동1가|
+|대구광역시 중구 동인동2가...|    27| [대구광역시, 중구, 동인동...|대구광역시|   중구|동인동2가|
+| 대구광역시 중구 동인동2가 16-1|   354|[대구광역시, 중구, 동인동2가...|대구광역시|   중구|   동인동2가|
+
+### add_jibun_primary()
+해당 지번주소에 매칭되는 지번 본번 컬럼을 추가합니다.
+```
+res_df = numaddr_df.add_jibun_primary()
+```
+**returns**
+- Spark DataFrame
+
+**examples**
+|                  jibun_address|counts|                          split|      sido|sigungu|eupmyeondong|jibun_primary_number|
+|-------------------------------|------|-------------------------------|----------|-------|------------|--------------------|
+|  대구광역시 중구 동인동1가 2-1|   155|[대구광역시, 중구, 동인동1가...|대구광역시|   중구|   동인동1가|                   2|
+|대구광역시 중구 동인동2가...|    27| [대구광역시, 중구, 동인동...|대구광역시|   중구|동인동2가|                  74|
+| 대구광역시 중구 동인동2가 16-1|   354|[대구광역시, 중구, 동인동2가...|대구광역시|   중구|   동인동2가|                  16|
+
+### add_jibun_secondary()
+```
+res_df = numaddr_df.add_jibun_secondary()
+```
+**returns**
+- Spark DataFrame
+
+**examples**
+|jibun_address|counts|                          split|      sido|sigungu|eupmyeondong|jibun_primary_number|jibun_secondary_number|
++-------------|------|-------------------------------|----------|-------|------------|--------------------|----------------------|
+|  대구광역시 중구 동인동1가 2-1|   155|[대구광역시, 중구, 동인동1가...|대구광역시|   중구|   동인동1가|                   2|                     1|
+|대구광역시 중구 동인동2가...|    27| [대구광역시, 중구, 동인동...|대구광역시|   중구|동인동2가|                  74|                    15|
+| 대구광역시 중구 동인동2가 16-1|   354|[대구광역시, 중구, 동인동2가...|대구광역시|   중구|   동인동2가|                  16|                     1|
