@@ -29,7 +29,7 @@ table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Dri
 ```
 from sparkplus.core import load_gdf
 
-gdf = load_gdf(shp_path)
+gdf = load_gdf(shp_path, epsg)
 ```
 
 ### 4. import
