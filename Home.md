@@ -22,7 +22,7 @@ from sparkplus.core import load_tables
 table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Driver", url={db_url}, user={db_user}, password={db_password})
 ```
 
-### 3. 대한민국의 법정동 Polygon 정보를 담고 있는 Geo DataFrame 생성
+### 3. 법정동 Polygon 정보를 담고 있는 Geo DataFrame 생성
 
 [shp 파일 다운로드]
 
