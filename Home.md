@@ -41,7 +41,7 @@ from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumAddrDataFrame
 
 ## Usage
 
-### load_tables
+### load_tables()
 주소체계 데이터베이스에서 필요한 광역시 테이블로부터 Spark DataFrame을 생성합니다.
 ```
 table_df = load_tables(ss, table_names, driver=driver, url=url, user=user, password=password)
@@ -56,7 +56,7 @@ table_df.select('roadname_code', 'sido', 'sigungu', 'eupmyeondong').show()
 - password: db password(Str)
 
 
-### load_gdf
+### load_gdf()
 geometry 정보를 담고 있는 shp 파일로부터 Geo DataFrame을 생성합니다.
 ```
 gdf = load_gdf(shp_path, epsg)
