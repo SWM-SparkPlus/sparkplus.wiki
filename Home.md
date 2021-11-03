@@ -59,10 +59,11 @@ table_df.select('roadname_code', 'sido', 'sigungu', 'eupmyeondong').show()
 ### load_gdf
 geometry 정보를 담고 있는 shp 파일로부터 Geo DataFrame을 생성합니다.
 ```
-gdf = load_gdf(shp_path)
+gdf = load_gdf(shp_path, epsg)
 ```
 **params**
 - shp_path: shp file이 있는 디렉토리 경로
+- shp file의 epsg 값(int)
 
 ## Class
 [Class Extensions 가이드 참고](https://github.com/SWM-SparkPlus/spark-plugin/wiki/Class-Extensions)
