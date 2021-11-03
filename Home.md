@@ -82,7 +82,7 @@ coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
 roadname_df = RoadnameDataFrame(source_df)
 ```
 
-### NumaddrDataFrame
+### NumAddrDataFrame
 지번 주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 도로명주소(시도/시군구/읍면동/법정리/도로명/지하여부/건물 본번/건물 부번), 도로명주소(전체) 컬럼을 추가합니다.
 ```
 numaddr_df = NumAddrDataFrame(source_df)
