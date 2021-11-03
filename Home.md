@@ -35,7 +35,7 @@ gdf = load_gdf(shp_path)
 ### 4. import
 
 ```
-from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumaddrDataFrame, load_tables
+from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumAddrDataFrame, load_tables
 
 ```
 
