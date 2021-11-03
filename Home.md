@@ -25,7 +25,7 @@ table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Dri
 ### 3. import
 
 ```
-from sparkplus.core import CoordDataFrame, RoadnameDataFrame, load_tables
+from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumaddrDataFrame, load_tables
 
 ```
 
