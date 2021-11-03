@@ -1,11 +1,15 @@
 ## CoodDataFrame
 
 ```
-coord_df = CoordDataFrame(source_df, gdf, table_df, x_colname, y_colname)
+coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
 ```
 
 **param**
 - source_df: 위치좌표를 포함하는 Spark DataFrame
+- geo_df: shp로부터 생성한 GeoDataFrame
+- table_df: 주소체계 데이터베이스 테이블로부터 생성한 Spark DataFrame
+- x_colname: 경도 좌표 컬럼 이름(Str)
+- y_colname: 위도 좌표 컬럼 이름(Str)
 ---
 ### add_pnu()
 해당 위치 좌표에 매칭되는 PNU 코드 컬럼을 추가합니다.
@@ -64,7 +68,7 @@ coord_df = CoordDataFrame(source_df, gdf, table_df, x_colname, y_colname)
 해당 위치 좌표에 매칭되는 도로명주소(시도, 시군구, 도로명, 읍면동, 법정리, 지하여부, 건물 본번, 건물 부번) 컬럼을 추가합니다.
 
 **returns**
-Spark DataFrame
+- Spark DataFrame
 
 **examples**
 |        위도|        경도|      sido|sigungu|     roadname|eupmyeondong|bupjungli|is_basement|building_primary_number|building_secondary_number|
@@ -77,20 +81,29 @@ Spark DataFrame
 해당 위치 좌표에 매칭되는 전체 도로명주소 컬럼을 추가합니다.
 
 **returns**
-Spark DataFrame
+- Spark DataFrame
 
 **examples**
-      |	가로등번호|	 관할구청|        위도|        경도|      sido|sigungu|     roadname|eupmyeondong|bupjungli|is_basement|building_primary_number|building_secondary_number|
-        +----------+--------+-----------+-----------+----------+-------+-------------+------------+---------+-----------+-----------------------+-------------------------+
-        |   1001001|     중구|35.87343028|128.6103158|	 대구광역시|   중구|   	  동덕로38길|     동인동3가|         |          0|                    100|                        0|
-        |   1001002|     중구|35.87334197|128.6099071|	 대구광역시|   중구|   	  동덕로38길|  	  동인동3가|         |          0|                    100|                        0|
-        |   1001003|     중구|35.87327842|128.6096135|	 대구광역시|   중구|   	  동덕로38길|  	  동인동3가|         |          0|                    100|                        0|
+|        위도|        경도|      sido|sigungu|     roadname|eupmyeondong|bupjungli|is_basement|building_primary_number|building_secondary_number|
+|-----------|-----------|----------|-------|-------------|------------|---------|-----------|-----------------------|-------------------------|
+|35.87343028|128.6103158|	 대구광역시|   중구|   	  동덕로38길|     동인동3가|         |          0|                    100|                        0|
+|35.87334197|128.6099071|	 대구광역시|   중구|   	  동덕로38길|  	  동인동3가|         |          0|                    100|                        0|
+|35.87327842|128.6096135|	 대구광역시|   중구|   	  동덕로38길|  	  동인동3가|         |          0|                    100|                        0|
    
 
-### coord_to_jibun()
+### add_jibun()
 해당 위치 좌표에 매칭되는 지번주소(시도, 시군구, 읍면동, 법정리, 산 여부, 지번 본번, 지번 부번) 컬럼을 추가합니다.
 
-### join_with_table()
+**returns**
+- Spark DataFrame
+
+**examples**
+|        위도|        경도|      sido|sigungu|eupmyeondong|bupjungli|jibun_primary_number|jibun_secondary_number|
+|-----------|-----------|----------|-------|------------|---------|--------------------|----------------------|
+|35.87343028|128.6103158|   대구광역시|    중구|     동인동3가|         |                 192|                    79|
+|35.87334197|128.6099071|   대구광역시|    중구|     동인동3가|         |                 192|                    79|
+|35.87327842|128.6096135|   대구광역시|    중구|     동인동3가|         |                 192|                    79|
+       
 
 ## RoadnameDataFrame
 
