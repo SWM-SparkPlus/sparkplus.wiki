@@ -210,7 +210,7 @@ numaddr_df = NumAddrDataFrame(source_df)
 ```
 **params**
 - source_df: 지번주소 컬럼을 포함하는 Spark DataFrame
-
+---
 ### to_bupjungdong()
 해당 지번주소에 매칭되는 법정동코드 컬럼을 추가합니다.
 
