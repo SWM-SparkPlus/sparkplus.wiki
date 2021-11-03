@@ -4,7 +4,7 @@
 
 ## Spark+ 전체 아키텍처
 
-![](https![](https://github.com/SWM-SparkPlus/kr-address-db-updater/blob/master/statics/sparkplus_architecture.png)
+![](https://github.com/SWM-SparkPlus/kr-address-db-updater/blob/master/statics/sparkplus_architecture.png)
 
 ## 빠른 시작
 
