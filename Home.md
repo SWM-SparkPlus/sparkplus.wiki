@@ -2,6 +2,10 @@
 
 스파크 플러스 패키지는 주소체계 데이터베이스와 연동해 위치 정보의 데이터 분석을 위한 데이터프레임을 생성합니다.
 
+## Spark+ 전체 아키텍처
+
+![](./statics/sparkplus_architecture.png)
+
 ## 빠른 시작
 
 ### 1. sparkplus 설치
