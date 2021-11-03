@@ -17,12 +17,22 @@ $ pip install sparkplus
 [mysql-jdbc-driver 다운로드](https://www.lesstif.com/dbms/mysql-jdbc-driver-14090356.html)
 
 ```
-import sparkplus.core import load_tables
+from sparkplus.core import load_tables
 
 table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Driver", url={db_url}, user={db_user}, password={db_password})
 ```
 
-### 3. import
+### 3. 대한민국의 법정동 Polygon 정보를 담고 있는 Geo DataFrame 생성
+
+[shp 파일 다운로드]
+
+```
+from sparkplus.core import load_gdf
+
+gdf = load_gdf(shp_path)
+```
+
+### 4. import
 
 ```
 from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumaddrDataFrame, load_tables
@@ -32,18 +42,27 @@ from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumaddrDataFrame, 
 ## Usage
 
 ### load_tables
-주소체계 데이터베이스에서 필요한 광역시 테이블을 Spark DataFrame으로 불러옵니다.
+주소체계 데이터베이스에서 필요한 광역시 테이블로부터 Spark DataFrame을 생성합니다.
 ```
 table_df = load_tables(ss, table_names, driver=driver, url=url, user=user, password=password)
 table_df.select('roadname_code', 'sido', 'sigungu', 'eupmyeondong').show()
 ```
 **params**
 - ss: Spark Session
-- table_names: 주소체계 데이터베이스로붜 불러올 테이블의 이름(Str, list)
+- table_names: 주소체계 데이터베이스에서 불러올 테이블의 이름(Str, list)
 - driver: MySQL JDBC Driver(Str)
 - url: db url(Str)
 - user: db user-name(Str)
 - password: db password(Str)
+
+
+### load_gdf
+geometry 정보를 담고 있는 shp 파일로부터 Geo DataFrame을 생성합니다.
+```
+gdf = load_gdf(shp_path)
+```
+**params**
+- shp_path: shp file이 있는 디렉토리 경로
 
 ## Class
 [Class Extensions 가이드 참고](https://github.com/SWM-SparkPlus/spark-plugin/wiki/Class-Extensions)
