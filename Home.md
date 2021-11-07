@@ -23,25 +23,25 @@ table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Dri
 ```
 광역시/도 |테이블 이름  |
 --------|----------|
-서울     |seoul     |
-인천     |incheon   |
-대전     |daejeon   |
-세종     |sejong    |
-광주     |gwangju   |
-대구     |daegu     |
-울산     |ulsan     |
-부산     |busan     |
-제주     |jeju      |
-경기     |gyeonggi  |
-강원     |gangwon   |
-충북     |chungbuk  |
-충남     |chungnam  |
-전북     |jeonbuk   |
-전남     |jeonnam   | 
-경북     |gyeongbuk |
-경남     |gyeongnam |
+서울     |intergrated_seoul     |
+인천     |intergrated_incheon   |
+대전     |intergrated_daejeon   |
+세종     |intergrated_sejong    |
+광주     |intergrated_gwangju   |
+대구     |intergrated_daegu     |
+울산     |intergrated_ulsan     |
+부산     |intergrated_busan     |
+제주     |intergrated_jeju      |
+경기     |intergrated_gyeonggi  |
+강원     |intergrated_gangwon   |
+충북     |intergrated_chungbuk  |
+충남     |intergrated_chungnam  |
+전북     |intergrated_jeonbuk   |
+전남     |intergrated_jeonnam   | 
+경북     |intergrated_gyeongbuk |
+경남     |intergrated_gyeongnam |
 
-### 3. 법정동 Polygon 정보를 담고 있는 Geo DataFrame 생성
+### 3. 법정동 Polygon 정보를 담고 있는 GeoDataFrame 생성
 
 [shp 파일 다운로드]
 
@@ -54,7 +54,7 @@ gdf = load_gdf(shp_path, epsg)
 ### 4. import
 
 ```
-from sparkplus.core import CoordDataFrame, RoadnameDataFrame, NumAddrDataFrame
+from sparkplus.core import CoordDataFrame, AddressDataFrame
 
 ```
 
@@ -82,7 +82,7 @@ gdf = load_gdf(shp_path, epsg)
 ```
 **params**
 - shp_path: shp file이 있는 디렉토리 경로
-- shp file의 epsg 값(int)
+- epsg: shp file의 epsg 값(int)
 
 ## Class
 [Class Extensions 가이드 참고](https://github.com/SWM-SparkPlus/spark-plugin/wiki/Class-Extensions)
@@ -94,15 +94,9 @@ gdf = load_gdf(shp_path, epsg)
 coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
 ```
 
-### RoadnameDataFrame
-비정형 도로명주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 분석 및 시각화할 수 있는 형태로 전처리한 시도, 시군구, 읍면동, 도로명, 건물 본번 등의 컬럼을 추가합니다.
+### AddressDataFrame
+비정형 도로명주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 분석 및 시각화할 수 있는 형태의 시도, 시군구, 읍면동,법정동코드, 시군구코드 등의 컬럼을 추가합니다.
 
 ``` 
 roadname_df = RoadnameDataFrame(source_df)
-```
-
-### NumAddrDataFrame
-지번 주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 도로명주소(시도/시군구/읍면동/법정리/도로명/지하여부/건물 본번/건물 부번), 도로명주소(전체) 컬럼을 추가합니다.
-```
-numaddr_df = NumAddrDataFrame(source_df)
 ```
