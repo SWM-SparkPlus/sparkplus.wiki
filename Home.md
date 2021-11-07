@@ -12,7 +12,7 @@ $ pip install sparkplus
 
 ### 2. 주소체계 데이터베이스 연동
 
-[주소체계 데이터베이스 가이드 참고](https://github.com/SWM-SparkPlus/kr-address-db-updater/wiki)
+[주소체계 데이터베이스 가이드 참고](https://github.com/SWM-SparkPlus/kr-address-db-updater)
 
 [mysql-jdbc-driver 다운로드](https://www.lesstif.com/dbms/mysql-jdbc-driver-14090356.html)
 
