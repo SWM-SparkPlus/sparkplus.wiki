@@ -23,23 +23,23 @@ table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Dri
 ```
 광역시/도 |테이블 이름  |
 --------|----------|
-서울     |intergrated_seoul     |
-인천     |intergrated_incheon   |
-대전     |intergrated_daejeon   |
-세종     |intergrated_sejong    |
-광주     |intergrated_gwangju   |
-대구     |intergrated_daegu     |
-울산     |intergrated_ulsan     |
-부산     |intergrated_busan     |
-제주     |intergrated_jeju      |
-경기     |intergrated_gyeonggi  |
-강원     |intergrated_gangwon   |
-충북     |intergrated_chungbuk  |
-충남     |intergrated_chungnam  |
-전북     |intergrated_jeonbuk   |
-전남     |intergrated_jeonnam   | 
-경북     |intergrated_gyeongbuk |
-경남     |intergrated_gyeongnam |
+서울     |intergrated_address_seoul     |
+인천     |intergrated_address_incheon   |
+대전     |intergrated_address_daejeon   |
+세종     |intergrated_address_sejong    |
+광주     |intergrated_address_gwangju   |
+대구     |intergrated_address_daegu     |
+울산     |intergrated_address_ulsan     |
+부산     |intergrated_address_busan     |
+제주     |intergrated_address_jeju      |
+경기     |intergrated_address_gyeonggi  |
+강원     |intergrated_address_gangwon   |
+충북     |intergrated_address_chungbuk  |
+충남     |intergrated_address_chungnam  |
+전북     |intergrated_address_jeonbuk   |
+전남     |intergrated_address_jeonnam   | 
+경북     |intergrated_address_gyeongbuk |
+경남     |intergrated_address_gyeongnam |
 
 ### 3. 법정동 Polygon 정보를 담고 있는 GeoDataFrame 생성
 
