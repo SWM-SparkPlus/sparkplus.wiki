@@ -106,9 +106,10 @@ coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
        
 
 ## AddressDataFrame
+---
 
 ```
-roadname_df = AddressDataFrame(target_column, source_df)
+address_df = AddressDataFrame(target_column, source_df)
 ```
 
 **param**
