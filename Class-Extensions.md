@@ -1,6 +1,6 @@
 ## CoodDataFrame
 
-```
+```py
 coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
 ```
 
