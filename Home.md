@@ -43,7 +43,8 @@ table_df = load_tables(spark_session, table_names, driver="com.mysql.cj.jdbc.Dri
 
 ### 3. 법정동 Polygon 정보를 담고 있는 GeoDataFrame 생성
 
-[shp 파일 다운로드]
+[shp 파일 다운로드](http://www.gisdeveloper.co.kr/?p=2332)
+- 최신 시군구 or 읍면동 shp 다운로드
 
 ```
 from sparkplus.core import load_gdf
@@ -98,5 +99,5 @@ coord_df = CoordDataFrame(source_df, geo_df, table_df, x_colname, y_colname)
 비정형 도로명주소를 포함하는 데이터프레임을 주소체계 데이터베이스와 연동하여 분석 및 시각화할 수 있는 형태의 시도, 시군구, 읍면동,법정동코드, 시군구코드 등의 컬럼을 추가합니다.
 
 ``` 
-roadname_df = RoadnameDataFrame(source_df)
+roadname_df = AddressDataFrame(source_df)
 ```
